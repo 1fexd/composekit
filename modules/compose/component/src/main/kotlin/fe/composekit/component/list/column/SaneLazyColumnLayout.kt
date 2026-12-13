@@ -1,6 +1,7 @@
 package fe.composekit.component.list.column
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -23,11 +24,13 @@ public object SaneLazyColumnDefaults {
         bottom = BottomSpacing
     )
 
+    public val DividerHeight: Dp = 16.dp
+
     public val TextDividerPadding: PaddingValues = PaddingValues(
-        start = 16.dp,
+        start = DividerHeight,
         top = VerticalSpacing,
         bottom = VerticalSpacing,
-        end = 16.dp
+        end = DividerHeight
     )
 
     public val GroupSpacingTop: PaddingValues = PaddingValues(bottom = 1.dp)
