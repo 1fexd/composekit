@@ -3,6 +3,7 @@
 import com.gitlab.grrfe.gradlebuild.config.configureRepositories
 import com.gitlab.grrfe.gradlebuild.extension.hasJitpackEnv
 import com.gitlab.grrfe.gradlebuild.maybeConfigureIncludingRootRefreshVersions
+import com.gitlab.grrfe.gradlebuild.repository.GrrfeRepository
 import com.gitlab.grrfe.gradlebuild.repository.MavenRepository
 import com.gitlab.grrfe.gradlebuild.repository.google
 import com.gitlab.grrfe.gradlebuild.repository.jitpack
@@ -51,11 +52,12 @@ plugins {
 }
 
 configureRepositories(
+    GrrfeRepository.std(),
     MavenRepository.google(),
     MavenRepository.mavenCentral(),
-    MavenRepository.jitpack(),
     MavenRepository.mozilla(),
     MavenRepository("https://oss.sonatype.org/content/repositories/snapshots"),
+    MavenRepository.jitpack(),
     mode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
 )
 
