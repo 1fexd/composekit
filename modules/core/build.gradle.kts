@@ -1,6 +1,7 @@
 import com.android.build.api.dsl.AndroidLibrarySourceSet
 
 plugins {
+    id("de.infix.testBalloon")
 }
 
 android {
@@ -11,4 +12,12 @@ android {
 dependencies {
     api(AndroidX.core)
     api(AndroidX.annotation)
+
+    testImplementation("de.infix.testBalloon:testBalloon-framework-core:_")
+    testImplementation("de.infix.testBalloon:testBalloon-integration-robolectric:_")
+    testImplementation(Testing.junit4)
+    testImplementation(AndroidX.test.ext.junit)
+    testImplementation(AndroidX.test.ext.junit.ktx)
+    testImplementation(kotlin("test"))
+    testImplementation("com.willowtreeapps.assertk:assertk:_")
 }

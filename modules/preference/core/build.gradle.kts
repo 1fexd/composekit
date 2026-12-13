@@ -1,6 +1,6 @@
 
 plugins {
-    id("de.infix.testBalloon") version "0.8.4-K2.3.20"
+    id("de.infix.testBalloon")
 }
 
 dependencies {
@@ -15,7 +15,6 @@ dependencies {
     testImplementation(Koin.android)
     testImplementation(AndroidX.test.ext.junit)
     testImplementation(AndroidX.test.ext.junit.ktx)
-    testImplementation(Testing.junit4)
     testImplementation(kotlin("test"))
     testImplementation("com.willowtreeapps.assertk:assertk:_")
 }
