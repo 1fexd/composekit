@@ -15,6 +15,12 @@ import fe.composekit.mozilla.components.support.base.log.Log
 class Logger(
     private val tag: String? = null,
 ) {
+    //<editor-fold desc="Lazy message">
+    fun debug(throwable: Throwable? = null, block: () -> String) {
+        Log.log(Log.Priority.DEBUG, tag = tag, block = block, throwable = throwable)
+    }
+    //</editor-fold>
+
     /**
      * Send a DEBUG log message.
      */

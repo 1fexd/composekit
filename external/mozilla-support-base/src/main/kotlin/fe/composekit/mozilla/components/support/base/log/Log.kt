@@ -66,6 +66,24 @@ object Log {
         }
     }
 
+    //<editor-fold desc="Lazy message">
+    public fun log(
+        priority: Priority = Priority.DEBUG,
+        tag: String? = null,
+        throwable: Throwable? = null,
+        block: () -> String,
+    ) {
+        if (priority.value >= logLevel.value) {
+            val message = block()
+            synchronized(sinks) {
+                sinks.forEach { sink ->
+                    sink.log(priority, tag, throwable, message)
+                }
+            }
+        }
+    }
+    //</editor-fold>
+
     // Only for testing
     @VisibleForTesting
     fun reset() {
