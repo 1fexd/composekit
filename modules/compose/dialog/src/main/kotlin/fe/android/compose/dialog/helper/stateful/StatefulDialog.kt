@@ -1,11 +1,7 @@
 package fe.android.compose.dialog.helper.stateful
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 
 @Composable
 public fun <T : Any, R : Any> StatefulDialog(
@@ -17,7 +13,7 @@ public fun <T : Any, R : Any> StatefulDialog(
     var wasEverOpen by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(key1 = state.isOpen) {
         if (!wasEverOpen) return@LaunchedEffect
-        val (data, result) = state.tryGetResult() ?: return@LaunchedEffect
+        val [data, result] = state.tryGetResult() ?: return@LaunchedEffect
         if (result != null) {
             onClose(data, result)
         } else {
@@ -26,7 +22,9 @@ public fun <T : Any, R : Any> StatefulDialog(
     }
 
     if (state.isOpen) {
-        wasEverOpen = true
+        LaunchedEffect(Unit) {
+            wasEverOpen = true
+        }
         content(state.data)
     }
 }

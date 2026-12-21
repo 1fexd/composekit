@@ -1,51 +1,71 @@
 package fe.android.compose.dialog.helper.confirm
 
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.mutableStateOf
+import android.os.Parcelable
 import fe.android.compose.dialog.helper.ComposeSaver
-import fe.android.compose.dialog.helper.base.BaseResultDialogState
-import fe.android.compose.dialog.helper.base.DialogState
 import fe.android.compose.dialog.helper.createSaver
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.parcelize.Parcelize
+import kotlinx.parcelize.RawValue
 
-@Stable
-public class ConfirmActionDialogState<T : Any> internal constructor(
-    data: T?
-) : BaseResultDialogState<Boolean>(DialogState.Closed, null) {
+public class ConfirmActionDialogState<R : Any>(
+    private val initialState: ConfirmActionDialogEvent<R> = ConfirmActionDialogEvent.Idle as ConfirmActionDialogEvent<R>
+) {
+    private val _dialogEventFlow = MutableStateFlow<ConfirmActionDialogEvent<*>>(initialState)
+    public val dialogEventFlow: StateFlow<ConfirmActionDialogEvent<*>> = _dialogEventFlow.asStateFlow()
 
-    public constructor() : this(null)
+    public val isOpen: Boolean
+        get() = _dialogEventFlow.value is ConfirmActionDialogEvent.Open<*>
 
-    private val dataState = mutableStateOf(data)
+    public suspend fun consumeEvent(
+        onConfirm: (R) -> Unit,
+        onDismiss: ((R) -> Unit)? = null,
+    ) {
+        val nextEvent = when (val event = _dialogEventFlow.value) {
+            is ConfirmActionDialogEvent.Confirmed<*> -> {
+                onConfirm(event.result as R)
+                ConfirmActionDialogEvent.Idle
+            }
 
-    internal val data: T
-        get() = dataState.value!!
+            is ConfirmActionDialogEvent.Dismissed<*> -> {
+                onDismiss?.invoke(event.result as R)
+                ConfirmActionDialogEvent.Idle
+            }
 
-    public fun tryGetResult(): Pair<T, Boolean>? {
-        if (isOpen || result == null) return null
-        return data to result!!
+            else -> null
+        }
+        if (nextEvent == null) return
+        _dialogEventFlow.emit(nextEvent)
     }
 
-    override fun dismiss(): Boolean {
-        return super.close(false)
+    public fun dismiss() {
+        _dialogEventFlow.tryEmit(ConfirmActionDialogEvent.Dismissed(false))
     }
 
     public fun confirm() {
-        super.close(true)
+        _dialogEventFlow.tryEmit(ConfirmActionDialogEvent.Confirmed(true))
     }
 
-    public fun open(data: T): Boolean {
-        if (isOpen) return false
-        dataState.value = data
-
-        return super.tryOpen()
+    public fun open(input: R) {
+        _dialogEventFlow.tryEmit(ConfirmActionDialogEvent.Open(input))
     }
 
     public companion object {
-        public fun <T : Any> Saver(): ComposeSaver<ConfirmActionDialogState<T>, T> {
+        @Suppress("FunctionName")
+        public fun <R : Any> Saver(): ComposeSaver<ConfirmActionDialogState<R>, ConfirmActionDialogEvent<R>> {
             return createSaver(
-                save = { it.dataState.value },
+                save = { it.initialState },
                 restore = { ConfirmActionDialogState(it) }
             )
         }
     }
 }
 
+@Parcelize
+public sealed interface ConfirmActionDialogEvent<R : Any> : Parcelable {
+    public data object Idle : ConfirmActionDialogEvent<Nothing>
+    public data class Open<R : Any>(val input: @RawValue R) : ConfirmActionDialogEvent<Nothing>
+    public data class Dismissed<R : Any>(val result: @RawValue R) : ConfirmActionDialogEvent<Nothing>
+    public data class Confirmed<R : Any>(val result: @RawValue R) : ConfirmActionDialogEvent<R>
+}

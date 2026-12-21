@@ -3,9 +3,8 @@ package fe.android.compose.dialog.helper.input
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 public fun <I : Any, R : Any> InputResultDialog(
@@ -14,23 +13,12 @@ public fun <I : Any, R : Any> InputResultDialog(
     onDismiss: (() -> Unit)? = null,
     content: @Composable (I) -> Unit,
 ) {
-    var wasEverOpen by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(key1 = state.isOpen) {
-        if (!wasEverOpen || state.isOpen) return@LaunchedEffect
-
-        val result = state.result
-        if (result != null) {
-            onClose(result)
-        } else {
-            onDismiss?.invoke()
-        }
+    val event by state.dialogEventFlow.collectAsStateWithLifecycle()
+    LaunchedEffect(key1 = event) {
+        state.consumeEvent(onClose = onClose, onDismiss = onDismiss)
     }
-
-    if (state.isOpen) {
-        LaunchedEffect(Unit) {
-            wasEverOpen = true
-        }
-        content(state.data)
+    if (event is InputDialogEvent.Open<*>) {
+        content((event as InputDialogEvent.Open<*>).input as I)
     }
 }
 
