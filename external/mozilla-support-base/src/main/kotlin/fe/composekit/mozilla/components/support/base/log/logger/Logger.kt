@@ -24,6 +24,7 @@ class Logger(
     /**
      * Send a DEBUG log message.
      */
+    @Deprecated("Replace with function based overload", ReplaceWith("this.debug(throwable = throwable, block = { message })"))
     fun debug(message: String, throwable: Throwable? = null) {
         Log.log(Log.Priority.DEBUG, tag = tag, message = message, throwable = throwable)
     }
