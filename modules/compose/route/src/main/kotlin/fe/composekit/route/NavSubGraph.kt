@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package fe.composekit.route
 
 import androidx.navigation.NavGraphBuilder
@@ -9,7 +7,6 @@ import androidx.navigation.navigation
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KType
 import kotlin.reflect.full.starProjectedType
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @Serializable

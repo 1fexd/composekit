@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package fe.android.preference.helper
 
 import android.os.Build
@@ -15,7 +13,6 @@ import de.infix.testBalloon.integration.robolectric.ApplicationLifetime
 import de.infix.testBalloon.integration.robolectric.RobolectricTestSuiteContent
 import de.infix.testBalloon.integration.robolectric.robolectric
 import de.infix.testBalloon.integration.robolectric.robolectricTestSuite
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 val PreferenceRepositoryTestSuite by testSuite {

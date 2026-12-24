@@ -1,12 +1,9 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package fe.composekit.route
 
 import androidx.navigation.NavType
 import androidx.savedstate.SavedState
 import androidx.savedstate.read
 import androidx.savedstate.write
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 public object UuidNavType : NavType<Uuid>(false) {
