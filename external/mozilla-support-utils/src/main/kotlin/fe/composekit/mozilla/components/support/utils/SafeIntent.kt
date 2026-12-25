@@ -95,10 +95,14 @@ class SafeIntent(val unsafe: Intent) {
         return try {
             block(unsafe)
         } catch (e: OutOfMemoryError) {
+            //<editor-fold desc="Remove logging">
 //            Logger.warn("Could not read from intent: OOM. Malformed?")
+            //</editor-fold>
             default
         } catch (e: RuntimeException) {
+            //<editor-fold desc="Remove logging">
 //            Logger.warn("Could not read from intent.", e)
+            //</editor-fold>
             default
         }
     }
