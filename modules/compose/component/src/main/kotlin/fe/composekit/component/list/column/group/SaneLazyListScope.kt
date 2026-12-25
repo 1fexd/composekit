@@ -12,7 +12,7 @@ import fe.composekit.layout.column.SaneLazyListScope
 @Stable
 public data class SaneLazyListScopeImpl(val lazyListScope: LazyListScope) : SaneLazyListScope, LazyListScope by lazyListScope {
     override fun divider(@StringRes id: Int, key: Any) {
-        item(key = compute(id, key), contentType = ContentType.Divider) {
+        item(key = key, contentType = ContentType.Divider) {
             SaneLazyListTextDivider(text = stringResource(id = id))
         }
     }
@@ -36,11 +36,6 @@ public data class SaneLazyListScopeImpl(val lazyListScope: LazyListScope) : Sane
         val size = groupSize(base, *optional)
         group(size, content)
     }
-}
-
-private fun compute(@StringRes id: Int, key: Any): Any {
-    val keyHashCode = key.hashCode().toLong()
-    return if (key == id) keyHashCode + System.currentTimeMillis() else keyHashCode
 }
 
 public fun groupSize(base: Int, vararg optional: Boolean): Int {
