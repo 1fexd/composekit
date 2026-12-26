@@ -5,12 +5,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
@@ -89,6 +91,7 @@ private fun DefaultDividedListItemSwitch(
         enabled = enabled,
         checked = checked,
         thumbContent = thumbContent,
+        // Workaround for b/588071802
         colors = SwitchDefaults.colors(checkedIconColor = MaterialTheme.colorScheme.primary),
         onCheckedChange = onCheckedChange
     )
@@ -115,4 +118,23 @@ public fun DividedClickableShapeListItemPreview() {
                     "test"
         ),
     )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun DefaultDividedListItemSwitchPreview() {
+    val reproColors = lightColorScheme(
+        primary = Color(0xFF6750A4),
+        onPrimary = Color.White,
+        onPrimaryContainer = Color.White,
+    )
+    MaterialTheme(colorScheme = reproColors) {
+        var checked by remember { mutableStateOf(true) }
+        Box(modifier = Modifier.height(64.dp)) {
+            DefaultDividedListItemSwitch(
+                checked = checked,
+                onCheckedChange = { checked = it },
+            )
+        }
+    }
 }

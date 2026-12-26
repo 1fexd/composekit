@@ -75,6 +75,7 @@ private fun DefaultListItemSwitch(
         enabled = enabled,
         checked = checked,
         thumbContent = thumbContent,
+        // Workaround for b/588071802
         colors = SwitchDefaults.colors(checkedIconColor = MaterialTheme.colorScheme.primary),
         onCheckedChange = onCheckedChange
     )
