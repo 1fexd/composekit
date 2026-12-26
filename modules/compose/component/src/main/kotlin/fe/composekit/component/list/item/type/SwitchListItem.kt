@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
@@ -74,6 +75,8 @@ private fun DefaultListItemSwitch(
         enabled = enabled,
         checked = checked,
         thumbContent = thumbContent,
+        // Workaround for b/588071802
+        colors = SwitchDefaults.colors(checkedIconColor = MaterialTheme.colorScheme.primary),
         onCheckedChange = onCheckedChange
     )
 }
